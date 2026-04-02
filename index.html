@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflective Rooms</title>
+  <link rel="stylesheet" href="reflective-rooms.css" />
+</head>
+<body class="memory-room">
+  <header class="topbar">
+    <nav class="main-nav">
+      <button class="nav-link active" data-room="memory" type="button">Memory</button>
+      <button class="nav-link" data-room="pattern" type="button">Pattern</button>
+      <button class="nav-link" data-room="resistance" type="button">Resistance</button>
+      <button class="nav-link" data-room="discomfort" type="button">Discomfort</button>
+      <button class="nav-link" data-room="continuation" type="button">Continuation</button>
+      <button class="nav-link" data-room="about" type="button">About</button>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <video id="camera" autoplay playsinline muted></video>
+
+    <div class="layer color-overlay"></div>
+    <div class="layer bright-tint"></div>
+    <div class="layer scanlines"></div>
+    <div class="layer noise"></div>
+    <div class="layer pattern-presence"></div>
+
+    <div id="projection-layer"></div>
+
+    <div class="notebook-shell" id="notebookShell">
+      <div class="notebook-stage" id="notebookStage" aria-label="Interactive notebook">
+        <div class="notebook-object" id="notebookObject" style="--notebook-rotate:0deg;">
+          <div class="notebook-face cover-face">
+            <div class="book-cover front-cover">
+              <div class="cover-title">journal</div>
+            </div>
+          </div>
+
+          <div class="notebook-face spread-face">
+            <div class="spread-wrap">
+              <div class="book-thickness"></div>
+              <div class="notebook-book">
+                <div class="notebook-page notebook-left" id="notebookLeftPage">
+                  <div id="notebookWritingLeft" class="notebook-writing"></div>
+                </div>
+                <div class="notebook-spine"></div>
+                <div class="notebook-page notebook-right" id="notebookRightPage">
+                  <div id="notebookWritingRight" class="notebook-writing"></div>
+                  <div class="page-turn-overlay" id="pageTurnOverlay"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notebook-face back-face">
+            <div class="book-cover back-cover">
+              <div class="back-title">journal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notebook-meta">
+        <div class="notebook-hint">click left page to go back and right page to go forward</div>
+        <div class="notebook-page-indicator" id="notebookPageIndicator">Page 1–2</div>
+      </div>
+    </div>
+
+    <section class="room active" id="memory">
+      <div class="panel">
+        <p class="room-label">MEMORY</p>
+        <h1 class="question">
+          What do you keep returning to,<br>
+          even when you tell yourself<br>
+          it’s over?
+        </h1>
+        <p class="subtext">This may not be a memory. It may be a reconstruction.</p>
+
+        <button id="presenceBtn" class="ui-btn presence-btn" type="button">Show Presence</button>
+
+        <div class="input-wrap">
+          <textarea id="memoryInput" class="room-input" data-room="memory" placeholder="Write something you never say out loud..."></textarea>
+          <div class="btn-row">
+            <button class="ui-btn submit-btn" data-target="memoryInput" type="button">Submit</button>
+            <button class="ui-btn clear-btn" data-room="memory" type="button">Clear Room Text</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="pattern">
+      <div class="panel">
+        <p class="room-label">PATTERN</p>
+        <h1 class="question">
+          When did you first notice<br>
+          this pattern repeating?
+        </h1>
+        <p class="subtext">Repetition can feel familiar before it feels visible.</p>
+
+        <button class="ui-btn presence-btn presence-toggle" type="button">Show Presence</button>
+
+        <div class="input-wrap">
+          <textarea id="patternInput" class="room-input" data-room="pattern" placeholder="Write what keeps repeating..."></textarea>
+          <div class="btn-row">
+            <button class="ui-btn submit-btn" data-target="patternInput" type="button">Submit</button>
+            <button class="ui-btn clear-btn" data-room="pattern" type="button">Clear Room Text</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="resistance">
+      <div class="panel">
+        <p class="room-label">RESISTANCE</p>
+        <h1 class="question">
+          What are you protecting<br>
+          yourself from?
+        </h1>
+        <p class="subtext">Resistance can be a shield, a habit, or a survival language.</p>
+
+        <button class="ui-btn presence-btn presence-toggle" type="button">Show Presence</button>
+
+        <div class="input-wrap">
+          <textarea id="resistanceInput" class="room-input" data-room="resistance" placeholder="Write what you are protecting..."></textarea>
+          <div class="btn-row">
+            <button class="ui-btn submit-btn" data-target="resistanceInput" type="button">Submit</button>
+            <button class="ui-btn clear-btn" data-room="resistance" type="button">Clear Room Text</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="discomfort">
+      <div class="panel">
+        <p class="room-label">DISCOMFORT</p>
+        <h1 class="question">
+          What feels difficult<br>
+          to admit?
+        </h1>
+        <p class="subtext">Discomfort often appears before language does.</p>
+
+        <button class="ui-btn presence-btn presence-toggle" type="button">Show Presence</button>
+
+        <div class="input-wrap">
+          <textarea id="discomfortInput" class="room-input" data-room="discomfort" placeholder="Write what feels hard to admit..."></textarea>
+          <div class="btn-row">
+            <button class="ui-btn submit-btn" data-target="discomfortInput" type="button">Submit</button>
+            <button class="ui-btn clear-btn" data-room="discomfort" type="button">Clear Room Text</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="room black-room" id="continuation">
+      <div class="panel black-panel">
+        <p class="room-label">CONTINUATION</p>
+        <h1 class="question">Nothing ends here.</h1>
+        <p class="subtext">
+          Reflection does not move in a straight line. You can return to any room and begin again.
+        </p>
+
+        <div class="return-grid">
+          <button class="return-card" data-room="memory" type="button">Return to Memory</button>
+          <button class="return-card" data-room="pattern" type="button">Return to Pattern</button>
+          <button class="return-card" data-room="resistance" type="button">Return to Resistance</button>
+          <button class="return-card" data-room="discomfort" type="button">Return to Discomfort</button>
+        </div>
+
+        <div class="btn-row top-gap">
+          <button id="clearAllBtn" class="ui-btn" type="button">Clear All Projections</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="room black-room" id="about">
+      <div class="panel black-panel">
+        <p class="room-label">ABOUT</p>
+        <h1 class="question">
+          A reflective environment<br>
+          for self-discovery.
+        </h1>
+        <p class="subtext about-text">
+          Reflective Rooms is an interactive emotional environment built around four reflective states:
+          memory, pattern, resistance, and discomfort.
+        </p>
+        <p class="subtext about-text">
+          The camera functions as a form of presence, while typed responses remain in the notebook as a private writing surface.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const body = document.body;
+    const camera = document.getElementById("camera");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const rooms = document.querySelectorAll(".room");
+    const submitButtons = document.querySelectorAll(".submit-btn");
+    const clearButtons = document.querySelectorAll(".clear-btn");
+    const returnCards = document.querySelectorAll(".return-card");
+    const presenceBtn = document.getElementById("presenceBtn");
+    const presenceToggles = document.querySelectorAll(".presence-toggle");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    const notebookShell = document.getElementById("notebookShell");
+    const notebookStage = document.getElementById("notebookStage");
+    const notebookObject = document.getElementById("notebookObject");
+    const notebookLeftPage = document.getElementById("notebookLeftPage");
+    const notebookRightPage = document.getElementById("notebookRightPage");
+    const notebookWritingLeft = document.getElementById("notebookWritingLeft");
+    const notebookWritingRight = document.getElementById("notebookWritingRight");
+    const notebookPageIndicator = document.getElementById("notebookPageIndicator");
+    const pageTurnOverlay = document.getElementById("pageTurnOverlay");
+    const roomInputs = document.querySelectorAll(".room-input");
+
+    let streamActive = false;
+    let notebookRotation = 0;
+    let dragStartX = 0;
+    let dragStartRotation = 0;
+    let draggingNotebook = false;
+    let dragMoved = false;
+
+    const notebookPages = {
+      memory: [""],
+      pattern: [""],
+      resistance: [""],
+      discomfort: [""]
+    };
+
+    const currentNotebookPage = {
+      memory: 0,
+      pattern: 0,
+      resistance: 0,
+      discomfort: 0
+    };
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function getCurrentRoomName() {
+      const activeRoom = document.querySelector(".room.active");
+      return activeRoom ? activeRoom.id : "memory";
+    }
+
+    function updatePresenceButtons(isOn) {
+      const text = isOn ? "Hide Presence" : "Show Presence";
+      if (presenceBtn) presenceBtn.textContent = text;
+      presenceToggles.forEach(btn => btn.textContent = text);
+    }
+
+    function setNotebookRotation(angle) {
+      notebookRotation = clamp(angle, -125, 125);
+      notebookObject.style.setProperty("--notebook-rotate", `${notebookRotation}deg`);
+    }
+
+    function centerNotebook() {
+      setNotebookRotation(0);
+    }
+
+    function notebookIsOpen() {
+      return Math.abs(notebookRotation) < 55;
+    }
+
+    function updateNotebookIndicator() {
+      const roomName = getCurrentRoomName();
+      if (roomName === "continuation" || roomName === "about") return;
+
+      const pageIndex = currentNotebookPage[roomName];
+      notebookPageIndicator.textContent = `Page ${pageIndex + 1}–${pageIndex + 2}`;
+    }
+
+    function setRoom(roomName) {
+      rooms.forEach(room => {
+        room.classList.toggle("active", room.id === roomName);
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.dataset.room === roomName);
+      });
+
+      body.className = "";
+      body.classList.add(roomName + "-room");
+
+      const blackRoom = roomName === "continuation" || roomName === "about";
+
+      if (blackRoom) {
+        camera.classList.remove("visible");
+        notebookShell.style.display = "none";
+      } else {
+        notebookShell.style.display = "block";
+        if (streamActive) {
+          camera.classList.add("visible");
+          body.classList.add("camera-on");
+        }
+      }
+
+      updateNotebook();
+      updateNotebookIndicator();
+      centerNotebook();
+    }
+
+    async function enableCamera() {
+      if (streamActive) {
+        camera.classList.add("visible");
+        body.classList.add("camera-on");
+        updatePresenceButtons(true);
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" },
+          audio: false
+        });
+
+        camera.srcObject = stream;
+        streamActive = true;
+        body.classList.add("camera-on");
+
+        if (!body.classList.contains("continuation-room") && !body.classList.contains("about-room")) {
+          camera.classList.add("visible");
+        }
+
+        updatePresenceButtons(true);
+      } catch (error) {
+        alert("Camera access blocked or unavailable.");
+      }
+    }
+
+    function disableCamera() {
+      if (camera.srcObject) {
+        camera.srcObject.getTracks().forEach(track => track.stop());
+      }
+
+      camera.srcObject = null;
+      streamActive = false;
+      camera.classList.remove("visible");
+      body.classList.remove("camera-on");
+      updatePresenceButtons(false);
+    }
+
+    function toggleCamera() {
+      if (streamActive) disableCamera();
+      else enableCamera();
+    }
+
+    function playFlipSound(direction = "forward") {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      const ctx = new AudioContextClass();
+      const now = ctx.currentTime;
+      const duration = 0.35;
+      const bufferSize = Math.floor(ctx.sampleRate * duration);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i++) {
+        const t = i / bufferSize;
+        const envelope = Math.pow(1 - t, 1.35);
+        const flutter = Math.sin(i * 0.05) * 0.08;
+        data[i] = ((Math.random() * 2 - 1) * 0.65 + flutter) * envelope;
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(direction === "forward" ? 1350 : 1150, now);
+      filter.Q.setValueAtTime(0.75, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.42, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      source.start(now);
+      source.stop(now + duration);
+    }
+
+    function updateNotebook() {
+      const roomName = getCurrentRoomName();
+      if (roomName === "continuation" || roomName === "about") return;
+
+      const pages = notebookPages[roomName];
+      const pageIndex = currentNotebookPage[roomName];
+
+      notebookWritingLeft.textContent = pages[pageIndex] || "";
+      notebookWritingRight.textContent = pages[pageIndex + 1] || "";
+
+      const activeRoom = document.querySelector(".room.active");
+      const activeInput = activeRoom ? activeRoom.querySelector(".room-input") : null;
+
+      if (activeInput) {
+        activeInput.value = pages[pageIndex] || "";
+      }
+
+      updateNotebookIndicator();
+    }
+
+    function animatePageTurn(direction) {
+      pageTurnOverlay.classList.remove("flip-forward", "flip-backward");
+      void pageTurnOverlay.offsetWidth;
+      pageTurnOverlay.classList.add(direction === "forward" ? "flip-forward" : "flip-backward");
+    }
+
+    function flipForward() {
+      const roomName = getCurrentRoomName();
+      if (roomName === "continuation" || roomName === "about") return;
+      if (!notebookIsOpen()) return;
+
+      const activeRoom = document.querySelector(".room.active");
+      const activeInput = activeRoom ? activeRoom.querySelector(".room-input") : null;
+      if (!activeInput) return;
+
+      notebookPages[roomName][currentNotebookPage[roomName]] = activeInput.value;
+      currentNotebookPage[roomName] += 1;
+
+      if (typeof notebookPages[roomName][currentNotebookPage[roomName]] !== "string") {
+        notebookPages[roomName][currentNotebookPage[roomName]] = "";
+      }
+
+      if (typeof notebookPages[roomName][currentNotebookPage[roomName] + 1] !== "string") {
+        notebookPages[roomName][currentNotebookPage[roomName] + 1] = "";
+      }
+
+      animatePageTurn("forward");
+      playFlipSound("forward");
+      updateNotebook();
+    }
+
+    function flipBackward() {
+      const roomName = getCurrentRoomName();
+      if (roomName === "continuation" || roomName === "about") return;
+      if (currentNotebookPage[roomName] === 0) return;
+      if (!notebookIsOpen()) return;
+
+      const activeRoom = document.querySelector(".room.active");
+      const activeInput = activeRoom ? activeRoom.querySelector(".room-input") : null;
+      if (!activeInput) return;
+
+      notebookPages[roomName][currentNotebookPage[roomName]] = activeInput.value;
+      currentNotebookPage[roomName] -= 1;
+
+      animatePageTurn("backward");
+      playFlipSound("backward");
+      updateNotebook();
+    }
+
+    function startNotebookDrag(event) {
+      draggingNotebook = true;
+      dragMoved = false;
+      notebookStage.classList.add("dragging");
+      dragStartX = event.clientX ?? 0;
+      dragStartRotation = notebookRotation;
+    }
+
+    function moveNotebookDrag(event) {
+      if (!draggingNotebook) return;
+      const currentX = event.clientX ?? dragStartX;
+      const delta = currentX - dragStartX;
+      if (Math.abs(delta) > 6) dragMoved = true;
+      setNotebookRotation(dragStartRotation + delta * 0.35);
+    }
+
+    function endNotebookDrag() {
+      if (!draggingNotebook) return;
+      draggingNotebook = false;
+      notebookStage.classList.remove("dragging");
+
+      if (Math.abs(notebookRotation) < 28) {
+        centerNotebook();
+      } else if (notebookRotation > 28) {
+        setNotebookRotation(118);
+      } else {
+        setNotebookRotation(-118);
+      }
+
+      setTimeout(() => {
+        dragMoved = false;
+      }, 20);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        link.classList.remove("ripple");
+        void link.offsetWidth;
+        link.classList.add("ripple");
+
+        setRoom(link.dataset.room);
+
+        setTimeout(() => {
+          link.classList.remove("ripple");
+        }, 820);
+      });
+    });
+
+    returnCards.forEach(card => {
+      card.addEventListener("click", () => setRoom(card.dataset.room));
+    });
+
+    if (presenceBtn) presenceBtn.addEventListener("click", toggleCamera);
+    presenceToggles.forEach(btn => btn.addEventListener("click", toggleCamera));
+
+    if (notebookLeftPage) {
+      notebookLeftPage.addEventListener("click", () => {
+        if (dragMoved) return;
+        flipBackward();
+      });
+    }
+
+    if (notebookRightPage) {
+      notebookRightPage.addEventListener("click", () => {
+        if (dragMoved) return;
+        flipForward();
+      });
+    }
+
+    notebookStage.addEventListener("pointerdown", startNotebookDrag);
+    window.addEventListener("pointermove", moveNotebookDrag);
+    window.addEventListener("pointerup", endNotebookDrag);
+    window.addEventListener("pointercancel", endNotebookDrag);
+
+    roomInputs.forEach(input => {
+      input.addEventListener("input", () => {
+        const roomName = input.dataset.room;
+        notebookPages[roomName][currentNotebookPage[roomName]] = input.value;
+        updateNotebook();
+      });
+    });
+
+    submitButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const value = input.value.trim();
+        const roomName = input.dataset.room;
+        if (!value) return;
+
+        notebookPages[roomName][currentNotebookPage[roomName]] = value;
+        input.value = "";
+        updateNotebook();
+      });
+    });
+
+    clearButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const roomName = btn.dataset.room;
+
+        notebookPages[roomName] = [""];
+        currentNotebookPage[roomName] = 0;
+
+        const room = document.getElementById(roomName);
+        const input = room ? room.querySelector(".room-input") : null;
+        if (input) input.value = "";
+
+        updateNotebook();
+        centerNotebook();
+      });
+    });
+
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener("click", () => {
+        Object.keys(notebookPages).forEach(key => {
+          notebookPages[key] = [""];
+          currentNotebookPage[key] = 0;
+        });
+
+        roomInputs.forEach(input => input.value = "");
+        updateNotebook();
+        centerNotebook();
+      });
+    }
+
+    setRoom("memory");
+    updatePresenceButtons(false);
+    updateNotebook();
+    centerNotebook();
+  </script>
+</body>
+</html>
